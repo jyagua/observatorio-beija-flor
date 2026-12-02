@@ -441,3 +441,36 @@ h2 { font-size: clamp(2.4rem, 5vw, 3.5rem); }
 @media (max-width: 900px) {
   .ct-body__grid { grid-template-columns: 1fr; gap: 40px; }
 }
+
+.wa-float {
+  position: fixed;
+  right: 36px;
+  bottom: 40px;
+  z-index: 40;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wa-float:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.wa-float:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .wa-float {
+    right: 20px;
+    bottom: 28px;
+  }
+}

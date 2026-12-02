@@ -12,7 +12,7 @@ export default function ContatoPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState(null); // null | "error" | "sent"
+  const [status, setStatus] = useState(null); 
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -21,7 +21,6 @@ export default function ContatoPage() {
       setStatus("error");
       return;
     }
-    // TODO: enviar para uma rota de API (ex.: app/api/contato/route.js) quando existir um serviço de envio.
     setStatus("sent");
   }
 
