@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useLang } from "./LanguageProvider";
 import { ArrowIcon, CalendarIcon, CheckIcon } from "./Icons";
 import { ClockIcon, MailIcon } from "./StepIcons";
 import { comoFuncionaContent } from "@/lib/como-funciona-content";
+import { whatsappHref } from "@/lib/whatsapp";
 
 const stepIcons = {
   calendar: <CalendarIcon size={20} />,
@@ -78,9 +78,14 @@ export default function ComoFuncionaPage() {
                 {c.cta.title[1]}
               </h2>
             </div>
-            <Link href="/planeje" className="btn btn--white">
+            <a
+              href={whatsappHref(lang, "booking")}
+              className="btn btn--white"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {c.cta.button} <ArrowIcon />
-            </Link>
+            </a>
           </div>
         </div>
       </section>

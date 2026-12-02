@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useLang } from "./LanguageProvider";
 import { ArrowIcon } from "./Icons";
 import { images } from "@/lib/images";
+import { whatsappHref } from "@/lib/whatsapp";
 
 export default function Hero() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const h = t.hero;
 
   const heroStyle = images.hero
@@ -26,9 +27,14 @@ export default function Hero() {
         </h1>
         <p className="hero__text">{h.text}</p>
         <div className="hero__actions">
-          <Link href="/planeje" className="btn btn--solid">
+          <a
+            href={whatsappHref(lang, "booking")}
+            className="btn btn--solid"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {h.cta1} <ArrowIcon />
-          </Link>
+          </a>
           <Link href="/observatorio" className="btn btn--outline-light">
             {h.cta2} <ArrowIcon />
           </Link>

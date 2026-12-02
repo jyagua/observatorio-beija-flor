@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useLang } from "./LanguageProvider";
 import { ArrowIcon, CalendarIcon } from "./Icons";
+import { whatsappHref } from "@/lib/whatsapp";
 
 export default function Plan() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const p = t.plan;
 
   return (
@@ -16,9 +16,14 @@ export default function Plan() {
             <p className="eyebrow eyebrow--green">{p.eyebrow}</p>
             <h2>{p.title}</h2>
             <p className="lead">{p.text}</p>
-            <Link href="/planeje" className="btn btn--solid">
+            <a
+              href={whatsappHref(lang, "booking")}
+              className="btn btn--solid"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {p.cta} <ArrowIcon />
-            </Link>
+            </a>
           </div>
 
           <div className="plan__arch" aria-hidden="true">

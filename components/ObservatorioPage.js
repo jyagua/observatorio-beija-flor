@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useLang } from "./LanguageProvider";
 import Photo from "./Photo";
 import { ArrowIcon } from "./Icons";
 import { observatorioContent } from "@/lib/observatorio-content";
 import { images } from "@/lib/images";
+import { whatsappHref } from "@/lib/whatsapp";
 
 export default function ObservatorioPage() {
   const { lang } = useLang();
@@ -77,9 +77,14 @@ export default function ObservatorioPage() {
                 {c.cta.title[1]}
               </h2>
             </div>
-            <Link href="/planeje" className="btn btn--white">
+            <a
+              href={whatsappHref(lang, "booking")}
+              className="btn btn--white"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {c.cta.button} <ArrowIcon />
-            </Link>
+            </a>
           </div>
         </div>
       </section>

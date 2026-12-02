@@ -5,14 +5,15 @@ import { useLang } from "./LanguageProvider";
 import LangSwitch from "./LangSwitch";
 import { LogoMark } from "./Icons";
 import { routes } from "@/lib/routes";
+import { whatsapp, whatsappHref } from "@/lib/whatsapp";
 
 export default function Footer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const f = t.footer;
   const nav = Object.fromEntries(t.nav.map((n) => [n.id, n]));
 
-  const explore = ["inicio", "observatorio", "biodiversidade", "planeje"];
-  const info = ["como-funciona", "contato"];
+  const explore = ["inicio", "observatorio", "biodiversidade"];
+  const info = ["como-funciona"];
 
   return (
     <footer className="footer">
@@ -46,6 +47,11 @@ export default function Footer() {
                 <Link href={routes[id]}>{nav[id].label}</Link>
               </li>
             ))}
+            <li>
+              <a href={whatsappHref(lang)} target="_blank" rel="noopener noreferrer">
+                {whatsapp.label[lang]}
+              </a>
+            </li>
             <li className="footer__soon">{f.soon}</li>
           </ul>
         </div>

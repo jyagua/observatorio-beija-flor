@@ -7,9 +7,13 @@ import { useLang } from "./LanguageProvider";
 import LangSwitch from "./LangSwitch";
 import { LogoMark } from "./Icons";
 import { routes } from "@/lib/routes";
+import { whatsappHref } from "@/lib/whatsapp";
+
+// Páginas removidas do menu.
+const hiddenFromNav = ["planeje", "contato"];
 
 export default function Header() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -35,7 +39,7 @@ export default function Header() {
         </Link>
 
         <nav className="nav" aria-label="Principal">
-          {t.nav.map((item) => {
+          {t.nav.filter((item) => !hiddenFromNav.includes(item.id)).map((item) => {
             const href = routes[item.id];
             const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -55,9 +59,15 @@ export default function Header() {
 
         <div className="header__actions">
           <LangSwitch />
-          <Link href="/planeje" className="btn btn--solid btn--sm" onClick={close}>
+          <a
+            href={whatsappHref(lang, "booking")}
+            className="btn btn--solid btn--sm"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={close}
+          >
             {t.book}
-          </Link>
+          </a>
         </div>
 
         <button
