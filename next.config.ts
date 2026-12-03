@@ -1,21 +1,25 @@
 import type { NextConfig } from "next";
 
-// No GitHub Actions o site é publicado em https://jyagua.github.io/observatorio-beija-flor/
-// (subcaminho = nome do repositório). Localmente (npm run dev) o basePath fica vazio.
-const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
-const basePath = isGitHubPages ? "/observatorio-beija-flor" : "";
+// No GitHub Pages o site fica em https://jyagua.github.io/observatorio-beija-flor/
+// (subcaminho = nome do repositório). O workflow informa o valor em NEXT_PUBLIC_BASE_PATH;
+// se a variável não existir, usamos o nome do repositório quando estiver rodando no GitHub Actions.
+// Localmente (npm run dev) o basePath fica vazio.
+const basePath =
+  process.env.NEXT_PUBLIC_BASE_PATH ??
+  (process.env.GITHUB_ACTIONS === "true" ? "/observatorio-beija-flor" : "");
 
 const nextConfig: NextConfig = {
-  output: "export", // gera arquivos estáticos na pasta out/ (exigido pelo GitHub Pages)
+  output: "export", // gera o site estático na pasta out/ (exigido pelo GitHub Pages)
   basePath,
-  images: { unoptimized: true },
-  env: { NEXT_PUBLIC_BASE_PATH: basePath }, // usado em lib/images.js
-  /* config options here */
+  trailingSlash: true, // /biodiversidade/ funciona melhor no GitHub Pages
+  images: { unoptimized: true }, // otimização de imagem precisa de servidor
+  env: { NEXT_PUBLIC_BASE_PATH: basePath }, // lido por lib/asset.js
+
   experimental: {
     agentFeedback: true,
   },
-  // cacheComponents e partialPrefetching foram removidos: são incompatíveis com output: "export"
-  // ("PPR cannot be enabled in export mode") e o site não usa "use cache" nem Suspense.
+  // cacheComponents e partialPrefetching foram removidos:
+  // são incompatíveis com output: "export".
   turbopack: {
     rules: {
       "*.css": {
