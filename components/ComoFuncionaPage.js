@@ -1,17 +1,9 @@
 "use client";
 
 import { useLang } from "./LanguageProvider";
-import { ArrowIcon, CalendarIcon, CheckIcon } from "./Icons";
-import { ClockIcon, MailIcon } from "./StepIcons";
+import { ArrowIcon, CheckIcon } from "./Icons";
 import { comoFuncionaContent } from "@/lib/como-funciona-content";
 import { whatsappHref } from "@/lib/whatsapp";
-
-const stepIcons = {
-  calendar: <CalendarIcon size={20} />,
-  clock: <ClockIcon />,
-  mail: <MailIcon />,
-  check: <CheckIcon size={20} />,
-};
 
 export default function ComoFuncionaPage() {
   const { lang } = useLang();
@@ -28,23 +20,6 @@ export default function ComoFuncionaPage() {
             {c.hero.title[1]}
           </h1>
           <p className="obs-hero__text">{c.hero.text}</p>
-        </div>
-      </section>
-
-      <section className="cf-steps">
-        <div className="container">
-          <ol className="cf-steps__list">
-            {c.steps.map((step, i) => (
-              <li key={step.title} className="cf-steps__item">
-                <span className="cf-steps__num">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h2>{step.title}</h2>
-                  <p>{step.text}</p>
-                </div>
-                <span className="cf-steps__icon">{stepIcons[step.icon]}</span>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 

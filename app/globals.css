@@ -391,15 +391,7 @@ h2 { font-size: clamp(2.4rem, 5vw, 3.5rem); }
 
 
 /* Página Como funciona */
-.cf-steps { padding-block: 64px 24px; }
-.cf-steps .container { width: min(960px, 100% - 48px); }
-.cf-steps__item { display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 0 16px; padding-block: 28px; border-top: 1px solid var(--line); }
-.cf-steps__num { align-self: start; padding-top: 10px; font-size: 0.7rem; color: var(--gold-soft); }
-.cf-steps__item h2 { font-size: 1.45rem; font-weight: 400; letter-spacing: -0.03em; line-height: 1.2; }
-.cf-steps__item p { margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
-.cf-steps__icon { display: grid; place-items: center; color: var(--green); }
-
-.cf-tips { padding-block: 40px 56px; }
+.cf-tips { padding-block: 64px 56px; }
 .cf-tips .container { width: min(960px, 100% - 48px); }
 .cf-tips__box { background: var(--sage); border-radius: 16px; padding: 64px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
 .cf-tips__box h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); max-width: 11em; }
@@ -409,9 +401,6 @@ h2 { font-size: clamp(2.4rem, 5vw, 3.5rem); }
 
 @media (max-width: 900px) {
   .cf-tips__box { grid-template-columns: 1fr; padding: 40px 28px; gap: 32px; }
-}
-@media (max-width: 560px) {
-  .cf-steps__item { grid-template-columns: 40px 1fr auto; }
 }
 
 
