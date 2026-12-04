@@ -272,6 +272,7 @@ h2 { font-size: clamp(2.4rem, 5vw, 3.5rem); }
 .bd-filters button:hover { border-color: var(--green); color: var(--green); }
 .bd-filters button.is-active { background: var(--green); border-color: var(--green); color: #fff; }
 
+.bd-empty { margin-top: 36px; color: var(--muted); }
 .bd-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 16px; align-items: start; }
 .bd-card h3 { margin-top: 6px; font-size: 1.2rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
 .bd-card__kind { margin-top: 24px; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #5c8a6f; }

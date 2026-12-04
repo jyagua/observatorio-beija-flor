@@ -35,7 +35,7 @@ export default function BiodiversidadePage() {
   const items = c.items.filter((item) => {
     if (filter === "all") return true;
     if (filter === "aves") return item.category === "ave";
-    return item.category !== "ave";
+    return item.category === "planta" || item.category === "habitat";
   });
 
   const current = c.items.find((item) => item.id === selectedId) ?? null;
@@ -109,6 +109,12 @@ export default function BiodiversidadePage() {
               ))}
             </div>
           </div>
+
+          {items.length === 0 && (
+            <p className="bd-empty" role="status">
+              {c.empty}
+            </p>
+          )}
 
           <ul className="bd-grid">
             {items.map((item) => (
